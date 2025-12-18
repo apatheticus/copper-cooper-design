@@ -1,0 +1,31 @@
+# Markdown linting rules for documentation
+default: true
+
+# Allow long lines in repo meta docs
+MD013: false
+
+# Allow multiple headers with same content
+MD024:
+  siblings_only: true
+
+# Allow HTML in docs and repo meta files
+MD041: false
+
+# Reduce strict spacing rules for mixed-format docs
+MD022: false
+MD032: false
+
+# Allow emphasis-like heading patterns in prose
+MD036: false
+
+# Allow raw HTML blocks in documentation
+MD060: false
+
+# Allow undefined reference-style links in external templates
+MD052: false
+
+# Allow inline HTML (needed for some documentation)
+MD033: false
+
+# Allow bare URLs (common in reference docs)
+MD034: false

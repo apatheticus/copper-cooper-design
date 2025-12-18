@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copper Cooper Style Guide v5</title>
+    <meta name="description" content="Copper Cooper Design System v5 - A comprehensive, modern design system featuring interactive charts, advanced animations, and liquid glass aesthetics.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="assets/css/design-tokens.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/v5-components.css">
+    <link rel="stylesheet" href="assets/css/utilities.css">
+</head>
+<body data-theme="dark">
+    <!-- Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Navigation -->
+    <nav class="nav-container" id="mainNav" role="navigation" aria-label="Main navigation">
+        <div class="nav">
+            <a href="#" class="nav-brand">
+                <span class="nav-brand-icon">CC</span>
+                <span>Copper Cooper</span>
+                <span class="badge badge-copper">v5</span>
+            </a>
+            
+            <div class="nav-links hidden md:flex">
+                <a href="#overview" class="nav-link">Overview</a>
+                <a href="#colors" class="nav-link">Colors</a>
+                <a href="#typography" class="nav-link">Typography</a>
+                <a href="#components" class="nav-link">Components</a>
+                <a href="#charts" class="nav-link">Charts</a>
+                <a href="#animations" class="nav-link">Animations</a>
+            </div>
+            
+            <div class="nav-actions">
+                <a href="example.html" class="btn btn-secondary btn-sm">View Example App</a>
+                <button class="btn btn-ghost btn-icon" onclick="toggleTheme()" aria-label="Toggle theme">
+                    <span id="theme-icon">☀️</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main id="main-content" style="padding-top: 72px;">
+        
+        <!-- Hero Section -->
+        <section class="section-lg" style="min-height: 80vh; display: flex; align-items: center;">
+            <div class="container text-center">
+                <div class="stagger-children">
+                    <p class="overline text-copper mb-4">VERSION 5.0</p>
+                    <h1 class="display-1 gradient-text mb-6">Copper Cooper<br>Design System</h1>
+                    <p class="lead max-w-prose mx-auto mb-8 text-secondary">
+                        A comprehensive, state-of-the-art design system featuring interactive charts, 
+                        skeleton loading, gradient borders, morphing animations, and liquid glass aesthetics.
+                    </p>
+                    <div class="flex gap-4 justify-center flex-wrap">
+                        <a href="#components" class="btn btn-primary btn-lg btn-ripple">
+                            <span>Explore Components</span>
+                        </a>
+                        <a href="example.html" class="btn btn-secondary btn-lg">
+                            View Example App
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- What's New in v5 -->
+        <section id="overview" class="section">
+            <div class="container">
+                <div class="text-center mb-12">
+                    <p class="overline text-copper mb-2">NEW IN V5</p>
+                    <h2 class="h2 mb-4">What's New</h2>
+                    <p class="text-body-lg text-secondary max-w-prose mx-auto">
+                        Version 5 introduces powerful new components for data visualization, 
+                        enhanced loading states, and eye-catching animations.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Interactive Charts -->
+                    <div class="card card-elevated">
+                        <div class="text-3xl mb-4">📊</div>
+                        <h3 class="h5 mb-2">Interactive Charts</h3>
+                        <p class="text-body-sm text-secondary mb-4">
+                            Bar, line, pie, donut, and gauge charts with smooth animations and hover interactions.
+                        </p>
+                        <a href="#charts" class="link-underline text-sm text-copper">View Charts →</a>
+                    </div>
+                    
+                    <!-- Skeleton Loading -->
+                    <div class="card card-elevated">
+                        <div class="text-3xl mb-4">⏳</div>
+                        <h3 class="h5 mb-2">Skeleton Loading</h3>
+                        <p class="text-body-sm text-secondary mb-4">
+                            Elegant skeleton loaders for text, avatars, cards, and custom shapes with shimmer effects.
+                        </p>
+                        <a href="#skeleton" class="link-underline text-sm text-copper">View Skeletons →</a>
+                    </div>
+                    
+                    <!-- Gradient Borders -->
+                    <div class="card card-elevated">
+                        <div class="text-3xl mb-4">🎨</div>
+                        <h3 class="h5 mb-2">Gradient Borders</h3>
+                        <p class="text-body-sm text-secondary mb-4">
+                            Static and animated gradient borders that add depth and visual interest to cards and containers.
+                        </p>
+                        <a href="#borders" class="link-underline text-sm text-copper">View Borders →</a>
+                    </div>
+                    
+                    <!-- Indeterminate Progress -->
+                    <div class="card card-elevated">
+                        <div class="text-3xl mb-4">🔄</div>
+                        <h3 class="h5 mb-2">Enhanced Progress</h3>
+                        <p class="text-body-sm text-secondary mb-4">
+                            Indeterminate progress bars, circular progress indicators, and labeled progress components.
+                        </p>
+                        <a href="#progress" class="link-underline text-sm text-copper">View Progress →</a>
+                    </div>
+                    
+                    <!-- Blob Animations -->
+                    <div class="card card-elevated">
+                        <div class="text-3xl mb-4">💫</div>
+                        <h3 class="h5 mb-2">Morph Animations</h3>
+                        <p class="text-body-sm text-secondary mb-4">
+                            Organic blob morphing and shimmer text effects for captivating visual experiences.
+                        </p>
+                        <a href="#animations" class="link-underline text-sm text-copper">View Animations →</a>
+                    </div>
+                    
+                    <!-- Example App -->
+                    <div class="card card-elevated">
+                        <div class="text-3xl mb-4">🖥️</div>
+                        <h3 class="h5 mb-2">Example SPA</h3>
+                        <p class="text-body-sm text-secondary mb-4">
+                            A comprehensive single-page application mockup showcasing all components in action.
+                        </p>
+                        <a href="example.html" class="link-underline text-sm text-copper">View Example →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Colors Section -->
+        <section id="colors" class="section bg-secondary">
+            <div class="container">
+                <div class="text-center mb-12">
+                    <p class="overline text-copper mb-2">DESIGN TOKENS</p>
+                    <h2 class="h2 mb-4">Color System</h2>
+                    <p class="text-body-lg text-secondary max-w-prose mx-auto">
+                        A carefully crafted color palette featuring brand colors, extended scales, and semantic tokens.
+                    </p>
+                </div>
+                
+                <!-- Brand Colors -->
+                <h3 class="h5 mb-4">Brand Colors</h3>
+                <div class="grid grid-cols-3 md:grid-cols-6 gap-4 mb-8">
+                    <div class="text-center">
+                        <div class="aspect-square rounded-xl mb-2" style="background: var(--brand-copper);"></div>
+                        <p class="text-sm font-medium">Copper</p>
+                        <p class="text-xs text-muted">#694425</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="aspect-square rounded-xl mb-2" style="background: var(--brand-copper-light);"></div>
+                        <p class="text-sm font-medium">Copper Light</p>
+                        <p class="text-xs text-muted">#8B5A2B</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="aspect-square rounded-xl mb-2" style="background: var(--brand-copper-dark);"></div>
+                        <p class="text-sm font-medium">Copper Dark</p>
+                        <p class="text-xs text-muted">#4A2F1A</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="aspect-square rounded-xl mb-2" style="background: var(--brand-navy);"></div>
+                        <p class="text-sm font-medium">Navy</p>
+                        <p class="text-xs text-muted">#263643</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="aspect-square rounded-xl mb-2" style="background: var(--brand-navy-light);"></div>
+                        <p class="text-sm font-medium">Navy Light</p>
+                        <p class="text-xs text-muted">#314A5C</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="aspect-square rounded-xl mb-2" style="background: var(--brand-slate);"></div>
+                        <p class="text-sm font-medium">Slate</p>
+                        <p class="text-xs text-muted">#1D2429</p>
+                    </div>
+                </div>
+                
+                <!-- Semantic Colors -->
+                <h3 class="h5 mb-4">Semantic Colors</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                    <div class="p-4 rounded-xl" style="background: var(--color-success-bg); border: 1px solid var(--color-success-border);">
+                        <div class="w-8 h-8 rounded-lg mb-2" style="background: var(--color-success-500);"></div>
+                        <p class="text-sm font-medium text-success">Success</p>
+                    </div>
+                    <div class="p-4 rounded-xl" style="background: var(--color-warning-bg); border: 1px solid var(--color-warning-border);">
+                        <div class="w-8 h-8 rounded-lg mb-2" style="background: var(--color-warning-500);"></div>
+                        <p class="text-sm font-medium text-warning">Warning</p>
+                    </div>
+                    <div class="p-4 rounded-xl" style="background: var(--color-error-bg); border: 1px solid var(--color-error-border);">
+                        <div class="w-8 h-8 rounded-lg mb-2" style="background: var(--color-error-500);"></div>
+                        <p class="text-sm font-medium text-error">Error</p>
+                    </div>
+                    <div class="p-4 rounded-xl" style="background: var(--color-info-bg); border: 1px solid var(--color-info-border);">
+                        <div class="w-8 h-8 rounded-lg mb-2" style="background: var(--color-info-500);"></div>
+                        <p class="text-sm font-medium text-info">Info</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Typography Section -->
+        <section id="typography" class="section">
+            <div class="container">
+                <div class="text-center mb-12">
+                    <p class="overline text-copper mb-2">TYPOGRAPHY</p>
+                    <h2 class="h2 mb-4">Type System</h2>
+                    <p class="text-body-lg text-secondary max-w-prose mx-auto">
+                        Three carefully selected font families for display, body, and monospace text.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8 mb-12">
+                    <div class="card">
+                        <p class="overline mb-2">DISPLAY</p>
+                        <p class="font-display text-4xl font-bold mb-2">Syne</p>
+                        <p class="text-sm text-muted">Headers, titles, and display text</p>
+                    </div>
+                    <div class="card">
+                        <p class="overline mb-2">BODY</p>
+                        <p class="font-body text-4xl font-semibold mb-2">Plus Jakarta Sans</p>
+                        <p class="text-sm text-muted">Body text and UI elements</p>
+                    </div>
+                    <div class="card">
+                        <p class="overline mb-2">MONOSPACE</p>
+                        <p class="font-mono text-4xl font-medium mb-2">JetBrains Mono</p>
+                        <p class="text-sm text-muted">Code and technical content</p>
+                    </div>
+                </div>
+                
+                <!-- Type Scale -->
+                <h3 class="h5 mb-6">Type Scale</h3>
+                <div class="card">
+                    <div class="space-y-4" style="display: flex; flex-direction: column; gap: var(--space-4);">
+                        <p class="text-7xl font-display font-bold">Display 7xl</p>
+                        <p class="text-6xl font-display font-bold">Heading 6xl</p>
+                        <p class="text-5xl font-display font-bold">Heading 5xl</p>
+                        <p class="text-4xl font-display font-semibold">Heading 4xl</p>
+                        <p class="text-3xl font-display font-semibold">Heading 3xl</p>
+                        <p class="text-2xl">Text 2xl</p>
+                        <p class="text-xl">Text xl</p>
+                        <p class="text-lg">Text lg</p>
+                        <p class="text-base">Text base</p>
+                        <p class="text-sm">Text sm</p>
+                        <p class="text-xs">Text xs</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Components Section -->
+        <section id="components" class="section bg-secondary">
+            <div class="container">
+                <div class="text-center mb-12">
+                    <p class="overline text-copper mb-2">UI LIBRARY</p>
+                    <h2 class="h2 mb-4">Components</h2>
+                    <p class="text-body-lg text-secondary max-w-prose mx-auto">
+                        A comprehensive set of reusable UI components designed for modern web applications.
+                    </p>
+                </div>
+                
+                <!-- Buttons -->
+                <div class="mb-12">
+                    <h3 class="h5 mb-6">Buttons</h3>
+                    <div class="card">
+                        <div class="flex flex-wrap gap-4 mb-6">
+                            <button class="btn btn-primary btn-ripple"><span>Primary</span></button>
+                            <button class="btn btn-secondary">Secondary</button>
+                            <button class="btn btn-ghost">Ghost</button>
+                            <button class="btn btn-outline">Outline</button>
+                            <button class="btn btn-primary" disabled>Disabled</button>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-4">
+                            <button class="btn btn-primary btn-xs">Extra Small</button>
+                            <button class="btn btn-primary btn-sm">Small</button>
+                            <button class="btn btn-primary">Default</button>
+                            <button class="btn btn-primary btn-lg">Large</button>
+                            <button class="btn btn-primary btn-xl">Extra Large</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Badges -->
+                <div class="mb-12">
+                    <h3 class="h5 mb-6">Badges</h3>
+                    <div class="card">
+                        <div class="flex flex-wrap gap-3">
+                            <span class="badge badge-default">Default</span>
+                            <span class="badge badge-copper">Copper</span>
+                            <span class="badge badge-navy">Navy</span>
+                            <span class="badge badge-success">Success</span>
+                            <span class="badge badge-warning">Warning</span>
+                            <span class="badge badge-error">Error</span>
+                            <span class="badge badge-info">Info</span>
+                            <span class="badge badge-copper badge-pill">Pill Badge</span>
+                            <span class="badge badge-success badge-lg">Large</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Alerts -->
+                <div class="mb-12">
+                    <h3 class="h5 mb-6">Alerts</h3>
+                    <div class="grid gap-4">
+                        <div class="alert alert-success">
+                            <span class="alert-icon">✓</span>
+                            <div class="alert-content">
+                                <div class="alert-title">Success</div>
+                                <div class="alert-message">Your changes have been saved successfully.</div>
+                            </div>
+                        </div>
+                        <div class="alert alert-warning">
+                            <span class="alert-icon">⚠</span>
+                            <div class="alert-content">
+                                <div class="alert-title">Warning</div>
+                                <div class="alert-message">Please review the highlighted fields.</div>
+                            </div>
+                        </div>
+                        <div class="alert alert-error">
+                            <span class="alert-icon">✕</span>
+                            <div class="alert-content">
+                                <div class="alert-title">Error</div>
+                                <div class="alert-message">Something went wrong. Please try again.</div>
+                            </div>
+                        </div>
+                        <div class="alert alert-info">
+                            <span class="alert-icon">ℹ</span>
+                            <div class="alert-content">
+                                <div class="alert-title">Information</div>
+                                <div class="alert-message">Here's some helpful information for you.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Form Elements -->
+                <div class="mb-12">
+                    <h3 class="h5 mb-6">Form Elements</h3>
+                    <div class="card">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="form-group">
+                                <label class="form-label">Text Input</label>
+                                <input type="text" class="input" placeholder="Enter text...">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label form-label-required">Required Field</label>
+                                <input type="text" class="input" placeholder="Required...">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Select</label>
+                                <select class="select">
+                                    <option>Option 1</option>
+                                    <option>Option 2</option>
+                                    <option>Option 3</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Error State</label>
+                                <input type="text" class="input input-error" placeholder="Invalid input">
+                                <p class="form-error">This field has an error.</p>
+                            </div>
+                        </div>
+                        <div class="form-group mt-4">
+                            <label class="form-label">Textarea</label>
+                            <textarea class="textarea" placeholder="Enter your message..." rows="3"></textarea>
+                            <p class="form-hint">Brief description of your message.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cards -->
+                <div class="mb-12">
+                    <h3 class="h5 mb-6">Cards</h3>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="card">
+                            <h4 class="card-title mb-2">Basic Card</h4>
+                            <p class="text-body-sm text-secondary">A simple card with glass effect background.</p>
+                        </div>
+                        <div class="card card-elevated">
+                            <h4 class="card-title mb-2">Elevated Card</h4>
+                            <p class="text-body-sm text-secondary">Card with elevated shadow and hover effect.</p>
+                        </div>
+                        <div class="card card-interactive card-elevated">
+                            <h4 class="card-title mb-2">Interactive Card</h4>
+                            <p class="text-body-sm text-secondary">Clickable card with enhanced hover state.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Avatars -->
+                <div class="mb-12">
+                    <h3 class="h5 mb-6">Avatars</h3>
+                    <div class="card">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="avatar avatar-xs">XS</div>
+                            <div class="avatar avatar-sm">SM</div>
+                            <div class="avatar">MD</div>
+                            <div class="avatar avatar-lg">LG</div>
+                            <div class="avatar avatar-xl">XL</div>
+                            <div class="avatar avatar-2xl">2XL</div>
+                        </div>
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="avatar">
+                                JD
+                                <span class="avatar-status avatar-status-online"></span>
+                            </div>
+                            <div class="avatar">
+                                AB
+                                <span class="avatar-status avatar-status-busy"></span>
+                            </div>
+                            <div class="avatar">
+                                CD
+                                <span class="avatar-status avatar-status-away"></span>
+                            </div>
+                            <div class="avatar">
+                                EF
+                                <span class="avatar-status avatar-status-offline"></span>
+                            </div>
+                        </div>
+                        <div class="avatar-group">
+                            <div class="avatar">A</div>
+                            <div class="avatar">B</div>
+                            <div class="avatar">C</div>
+                            <div class="avatar">D</div>
+                            <div class="avatar">+3</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Modal Trigger -->
+                <div class="mb-12">
+                    <h3 class="h5 mb-6">Modal</h3>
+                    <div class="card">
+                        <button class="btn btn-primary btn-ripple" onclick="showModal()">
+                            <span>Open Modal</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Charts Section (NEW IN V5) -->
+        <section id="charts" class="section">
+            <div class="container">
+                <div class="text-center mb-12">
+                    <p class="overline text-copper mb-2">NEW IN V5</p>
+                    <h2 class="h2 mb-4">Interactive Charts</h2>
+                    <p class="text-body-lg text-secondary max-w-prose mx-auto">
+                        Beautiful, animated charts for data visualization in dashboards and reports.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Bar Chart -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <div>
+                                <div class="chart-title">Revenue by Month</div>
+                                <div class="chart-subtitle">Last 6 months performance</div>
+                            </div>
+                        </div>
+                        <div class="bar-chart" data-chart='{"labels":["Jan","Feb","Mar","Apr","May","Jun"],"values":[45,62,38,74,58,89]}' style="height: 200px;"></div>
+                    </div>
+                    
+                    <!-- Horizontal Bar Chart -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <div>
+                                <div class="chart-title">Sales by Region</div>
+                                <div class="chart-subtitle">Q4 2024 performance</div>
+                            </div>
+                        </div>
+                        <div class="bar-chart-horizontal" data-chart='{"labels":["North","South","East","West","Central"],"values":[120,95,145,80,110]}'></div>
+                    </div>
+                    
+                    <!-- Line Chart -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <div>
+                                <div class="chart-title">User Growth</div>
+                                <div class="chart-subtitle">Weekly active users</div>
+                            </div>
+                        </div>
+                        <div class="line-chart" data-chart='{"labels":["W1","W2","W3","W4","W5","W6","W7","W8"],"values":[120,145,132,178,165,198,210,245]}' style="height: 200px;"></div>
+                    </div>
+                    
+                    <!-- Donut Chart -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <div>
+                                <div class="chart-title">Traffic Sources</div>
+                                <div class="chart-subtitle">Monthly breakdown</div>
+                            </div>
+                        </div>
+                        <div class="donut-chart" data-chart='{"labels":["Direct","Organic","Referral","Social","Email"],"values":[35,28,18,12,7],"totalLabel":"Sessions"}'></div>
+                        <div class="chart-legend">
+                            <div class="chart-legend-item"><span class="chart-legend-color" style="background: var(--chart-1);"></span>Direct</div>
+                            <div class="chart-legend-item"><span class="chart-legend-color" style="background: var(--chart-2);"></span>Organic</div>
+                            <div class="chart-legend-item"><span class="chart-legend-color" style="background: var(--chart-3);"></span>Referral</div>
+                            <div class="chart-legend-item"><span class="chart-legend-color" style="background: var(--chart-4);"></span>Social</div>
+                            <div class="chart-legend-item"><span class="chart-legend-color" style="background: var(--chart-5);"></span>Email</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Gauge Chart -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <div>
+                                <div class="chart-title">System Health</div>
+                                <div class="chart-subtitle">Current performance score</div>
+                            </div>
+                        </div>
+                        <div class="gauge-chart" data-chart='{"value":78,"label":"Health Score"}'></div>
+                    </div>
+                    
+                    <!-- Stat Cards with Sparklines -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <div>
+                                <div class="chart-title">Key Metrics</div>
+                                <div class="chart-subtitle">Real-time dashboard</div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="stat-card">
+                                <div class="stat-card-header">
+                                    <div class="stat-card-icon">📈</div>
+                                    <div class="stat-card-trend up">+12.5%</div>
+                                </div>
+                                <div class="stat-card-value" data-counter="24589">0</div>
+                                <div class="stat-card-label">Total Users</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-card-header">
+                                    <div class="stat-card-icon">💰</div>
+                                    <div class="stat-card-trend up">+8.2%</div>
+                                </div>
+                                <div class="stat-card-value">$<span data-counter="127450">0</span></div>
+                                <div class="stat-card-label">Revenue</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Progress & Loading Section (NEW IN V5) -->
+        <section id="progress" class="section bg-secondary">
+            <div class="container">
+                <div class="text-center mb-12">
+                    <p class="overline text-copper mb-2">NEW IN V5</p>
+                    <h2 class="h2 mb-4">Progress & Loading</h2>
+                    <p class="text-body-lg text-secondary max-w-prose mx-auto">
+                        Enhanced progress indicators and loading states for better user feedback.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Progress Bars -->
+                    <div class="card">
+                        <h3 class="h6 mb-4">Progress Bars</h3>
+                        <div class="mb-4">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm">Progress 25%</span>
+                                <span class="text-sm text-muted">25%</span>
+                            </div>
+                            <div class="progress"><div class="progress-bar" style="width: 25%;"></div></div>
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm">Progress 60%</span>
+                                <span class="text-sm text-muted">60%</span>
+                            </div>
+                            <div class="progress progress-lg"><div class="progress-bar" style="width: 60%;"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm">Indeterminate</span>
+                            </div>
+                            <div class="progress progress-indeterminate"><div class="progress-bar"></div></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Circular Progress -->
+                    <div class="card">
+                        <h3 class="h6 mb-4">Circular Progress</h3>
+                        <div class="flex items-center justify-around">
+                            <div class="progress-circular progress-circular-sm" data-value="25"></div>
+                            <div class="progress-circular" data-value="60"></div>
+                            <div class="progress-circular progress-circular-lg" data-value="85"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Spinners -->
+                    <div class="card">
+                        <h3 class="h6 mb-4">Spinners</h3>
+                        <div class="flex items-center gap-6">
+                            <div class="spinner spinner-sm"></div>
+                            <div class="spinner"></div>
+                            <div class="spinner spinner-lg"></div>
+                            <div class="spinner spinner-xl"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Skeleton Loading -->
+                    <div class="card" id="skeleton">
+                        <h3 class="h6 mb-4">Skeleton Loading</h3>
+                        <div class="flex gap-4">
+                            <div class="skeleton skeleton-avatar"></div>
+                            <div class="flex-1">
+                                <div class="skeleton skeleton-text" style="width: 60%;"></div>
+                                <div class="skeleton skeleton-text" style="width: 80%;"></div>
+                                <div class="skeleton skeleton-text" style="width: 40%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Gradient Borders Section (NEW IN V5) -->
+        <section id="borders" class="section">
+            <div class="container">
+                <div class="text-center mb-12">
+                    <p class="overline text-copper mb-2">NEW IN V5</p>
+                    <h2 class="h2 mb-4">Gradient Borders</h2>
+                    <p class="text-body-lg text-secondary max-w-prose mx-auto">
+                        Eye-catching gradient borders for cards and containers.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="gradient-border p-6">
+                        <h4 class="h6 mb-2">Static Gradient</h4>
+                        <p class="text-sm text-secondary">A subtle gradient border using brand colors.</p>
+                    </div>
+                    
+                    <div class="gradient-border gradient-border-copper p-6">
+                        <h4 class="h6 mb-2">Copper Gradient</h4>
+                        <p class="text-sm text-secondary">Warm copper tones gradient border.</p>
+                    </div>
+                    
+                    <div class="gradient-border gradient-border-navy p-6">
+                        <h4 class="h6 mb-2">Navy Gradient</h4>
+                        <p class="text-sm text-secondary">Cool navy tones gradient border.</p>
+                    </div>
+                    
+                    <div class="animated-border p-6">
+                        <h4 class="h6 mb-2">Animated Border</h4>
+                        <p class="text-sm text-secondary">Rotating conic gradient animation.</p>
+                    </div>
+                    
+                    <div class="animated-border animated-border-slow p-6">
+                        <h4 class="h6 mb-2">Slow Animation</h4>
+                        <p class="text-sm text-secondary">Slower rotation for subtle effect.</p>
+                    </div>
+                    
+                    <div class="animated-border animated-border-fast p-6">
+                        <h4 class="h6 mb-2">Fast Animation</h4>
+                        <p class="text-sm text-secondary">Faster rotation for dynamic effect.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Animations Section (NEW IN V5) -->
+        <section id="animations" class="section bg-secondary">
+            <div class="container">
+                <div class="text-center mb-12">
+                    <p class="overline text-copper mb-2">NEW IN V5</p>
+                    <h2 class="h2 mb-4">Continuous Animations</h2>
+                    <p class="text-body-lg text-secondary max-w-prose mx-auto">
+                        Organic animations and effects for visual interest.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Blob Morph -->
+                    <div class="card">
+                        <h3 class="h6 mb-4">Blob Morph</h3>
+                        <div class="flex justify-center gap-6">
+                            <div class="blob blob-gradient" style="width: 100px; height: 100px;"></div>
+                            <div class="blob blob-slow" style="width: 100px; height: 100px; background: var(--brand-navy);"></div>
+                            <div class="blob blob-fast" style="width: 100px; height: 100px; background: linear-gradient(135deg, var(--brand-copper), var(--brand-copper-light));"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Shimmer Text -->
+                    <div class="card">
+                        <h3 class="h6 mb-4">Shimmer Text</h3>
+                        <p class="shimmer-text text-4xl font-display font-bold">Shimmer Effect</p>
+                        <p class="shimmer-text text-2xl font-display mt-4">Beautiful animated text</p>
+                    </div>
+                    
+                    <!-- Float Animation -->
+                    <div class="card">
+                        <h3 class="h6 mb-4">Float Animation</h3>
+                        <div class="flex justify-center gap-8">
+                            <div class="animate-float" style="animation-delay: 0s;">
+                                <div class="avatar avatar-xl">🚀</div>
+                            </div>
+                            <div class="animate-float" style="animation-delay: 1s;">
+                                <div class="avatar avatar-xl bg-navy">⭐</div>
+                            </div>
+                            <div class="animate-float" style="animation-delay: 2s;">
+                                <div class="avatar avatar-xl">🎨</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pulse Animation -->
+                    <div class="card">
+                        <h3 class="h6 mb-4">Pulse Animation</h3>
+                        <div class="flex justify-center gap-8">
+                            <div class="animate-pulse">
+                                <div class="w-16 h-16 rounded-full bg-copper glow-copper"></div>
+                            </div>
+                            <div class="animate-pulse" style="animation-delay: 0.5s;">
+                                <div class="w-16 h-16 rounded-full bg-navy glow-navy"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="section-sm border-t" style="border-color: var(--border-subtle);">
+            <div class="container">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="nav-brand-icon">CC</span>
+                        <span class="font-display font-bold">Copper Cooper</span>
+                        <span class="badge badge-copper">v5.0</span>
+                    </div>
+                    <p class="text-sm text-muted">
+                        © 2024 Copper & Cooper. Designed for modern web applications.
+                    </p>
+                    <a href="example.html" class="btn btn-secondary btn-sm">View Example App →</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+    
+    <!-- Modal -->
+    <div id="exampleModal" class="modal-backdrop">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">Example Modal</div>
+                <button class="modal-close" onclick="hideModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <p class="text-secondary mb-4">This is a modal dialog demonstrating the modal component styling. Modals should be used for important actions that require user attention.</p>
+                <div class="form-group">
+                    <label class="form-label">Confirmation Input</label>
+                    <input type="text" class="input" placeholder="Type 'confirm' to proceed">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="hideModal()">Cancel</button>
+                <button class="btn btn-primary btn-ripple" onclick="hideModal()"><span>Confirm</span></button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast -->
+    <div id="toast" class="toast">
+        <span class="text-success">✓</span>
+        <span>Theme changed successfully!</span>
+        <button class="toast-close" onclick="hideToast()">✕</button>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="assets/js/charts.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

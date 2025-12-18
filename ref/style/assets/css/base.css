@@ -1,0 +1,206 @@
+/* ============================================================
+   COPPER COOPER STYLE GUIDE v5
+   Base Styles & Reset
+   ============================================================ */
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    -moz-text-size-adjust: none;
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    min-height: 100vh;
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    transition: background-color var(--transition-slow), color var(--transition-slow);
+}
+
+h1, h2, h3, h4, h5, h6, button, input, label {
+    line-height: var(--leading-tight);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    text-wrap: balance;
+    font-family: var(--font-display);
+    color: var(--text-primary);
+}
+
+a:not([class]) {
+    text-decoration-skip-ink: auto;
+    color: var(--accent-primary);
+}
+
+img, picture, video, canvas, svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+input, button, textarea, select {
+    font: inherit;
+    color: inherit;
+}
+
+textarea:not([rows]) {
+    min-height: 10em;
+}
+
+:target {
+    scroll-margin-block: 5ex;
+}
+
+ul[class], ol[class] {
+    list-style: none;
+}
+
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+/* Animated Background */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+        radial-gradient(ellipse 100% 60% at 0% 0%, var(--brand-slate-glow), transparent 50%),
+        radial-gradient(ellipse 80% 50% at 100% 0%, var(--brand-navy-glow), transparent 50%),
+        radial-gradient(ellipse 60% 40% at 100% 100%, var(--brand-copper-glow), transparent 50%);
+    pointer-events: none;
+    z-index: var(--z-behind);
+    opacity: 0.8;
+    transition: opacity var(--transition-slow);
+}
+
+[data-theme="light"] body::before {
+    opacity: 0.3;
+}
+
+/* Selection */
+::selection {
+    background: var(--brand-copper);
+    color: var(--color-white);
+}
+
+/* Focus Styles - Enhanced */
+:focus {
+    outline: none;
+}
+
+:focus-visible {
+    outline: 3px solid var(--brand-copper);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+}
+
+button:focus-visible,
+[role="button"]:focus-visible {
+    outline: 3px solid var(--brand-copper);
+    outline-offset: 2px;
+    box-shadow: var(--glow-focus);
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--brand-copper);
+    outline-offset: 0;
+    border-color: var(--brand-copper);
+    box-shadow: var(--glow-focus), var(--shadow-glass-inset);
+}
+
+a:focus-visible {
+    outline: 3px solid var(--brand-copper);
+    outline-offset: 4px;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: var(--radius-full);
+    border: 2px solid var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-primary);
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) var(--bg-secondary);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Print */
+@media print {
+    body::before { display: none; }
+    * { background: white !important; color: black !important; box-shadow: none !important; }
+    .no-print { display: none !important; }
+}
+
+/* Screen Reader Only */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Skip Link */
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: var(--space-3) var(--space-6);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font-weight: var(--font-semibold);
+    border-radius: var(--radius-lg);
+    z-index: var(--z-max);
+    transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+    top: var(--space-4);
+}

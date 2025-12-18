@@ -1,0 +1,4 @@
+/speckit.specify
+Create a comprehensive and easily executable end-to-end test plan based on the general plan defined at tests/e2e-base-plan-prompt.md. The plan must be able to be executed via terminal command "npm run e2e". 
+
+In addition to the requirements defined in the e2e-base-plan-prompt.md, executing the plan must also result in creating a tasks list at tests/e2e/ named tasks-YYYMMDD-##.md (i.e. tasks-date-run_#; e.g. tasks-20251214-01.md, tasts-20260107-02.md) with itemized, individually trackable (checkboxes) tasks requiring remediation, grouped by logical phases. Tasks must include a checkbox for tracking completion, be named T### (e.g. T001, T024), and must include the issue needing to be resolved as well as a recommended solution.

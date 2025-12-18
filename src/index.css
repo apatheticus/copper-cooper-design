@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth antialiased;
+  }
+
+  body {
+    @apply bg-brand-slate font-body text-white;
+  }
+
+  ::selection {
+    @apply bg-brand-copper text-white;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-copper ring-offset-2 ring-offset-brand-slate;
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    @apply bg-gradient-to-r from-white via-warm-300 to-brand-copper-light bg-clip-text text-transparent;
+  }
+}

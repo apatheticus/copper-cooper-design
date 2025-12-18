@@ -1,0 +1,265 @@
+# Nightly Regression Workflow
+# Runs full test suite including extended Lighthouse performance checks
+#
+# Per spec SC-008: Nightly regression runs provide full coverage
+# Per spec FR-020-023: Performance monitoring with Lighthouse CI
+---
+name: Nightly Regression
+
+on:
+  # Run at 2 AM UTC daily
+  schedule:
+    - cron: '0 2 * * *'
+  # Allow manual trigger for testing
+  workflow_dispatch:
+    inputs:
+      run_lighthouse:
+        description: 'Run Lighthouse performance tests'
+        required: false
+        default: 'true'
+        type: boolean
+
+permissions:
+  contents: read
+
+env:
+  CI: true
+  NODE_VERSION: '20'
+
+jobs:
+  # Job 1: Full Unit and Component Tests with Coverage
+  full-tests:
+    name: Full Test Suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run full test suite with coverage
+        run: npm run test:coverage
+
+      - name: Upload coverage reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-report-nightly
+          path: coverage/
+          retention-days: 30
+
+  # Job 2: Full E2E Browser Tests
+  full-e2e:
+    name: Full E2E Suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install chromium --with-deps
+
+      - name: Build application
+        run: npm run build
+
+      - name: Run full E2E tests
+        run: npm run test:e2e
+        env:
+          PLAYWRIGHT_BASE_URL: http://localhost:4173
+
+      - name: Upload Playwright report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report-nightly
+          path: tests/artifacts/playwright-report/
+          retention-days: 30
+
+      - name: Upload test results (screenshots, traces, videos)
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results-nightly
+          path: tests/artifacts/test-results/
+          retention-days: 30
+
+      - name: Upload task file
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: task-file-nightly
+          path: tests/e2e/tasks-*.md
+          retention-days: 90
+
+  # Job 3: Full Accessibility Tests
+  full-a11y:
+    name: Full Accessibility Suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install chromium --with-deps
+
+      - name: Build application
+        run: npm run build
+
+      - name: Run full accessibility tests
+        run: npm run test:a11y
+        env:
+          PLAYWRIGHT_BASE_URL: http://localhost:4173
+
+      - name: Upload a11y report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a11y-report-nightly
+          path: tests/artifacts/playwright-report/
+          retention-days: 30
+
+  # Job 4: Extended Lighthouse Performance Tests
+  lighthouse:
+    name: Lighthouse Performance
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Only run if enabled (default true for scheduled, configurable for manual)
+    if: github.event_name == 'schedule' || github.event.inputs.run_lighthouse == 'true'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chrome for Lighthouse
+        uses: browser-actions/setup-chrome@latest
+        with:
+          chrome-version: stable
+
+      - name: Build application
+        run: npm run build
+
+      - name: Run extended Lighthouse tests
+        run: npm run test:perf
+        env:
+          # Enable extended URL testing (includes StyleGuide)
+          LHCI_EXTENDED: true
+          # Use system Chrome
+          CHROME_PATH: /usr/bin/google-chrome
+
+      - name: Upload Lighthouse reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports-nightly
+          path: tests/artifacts/lighthouse/
+          retention-days: 30
+
+      - name: Upload LHCI output
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lhci-output-nightly
+          path: .lighthouseci/
+          retention-days: 30
+
+  # Summary job that depends on all others
+  nightly-summary:
+    name: Nightly Summary
+    runs-on: ubuntu-latest
+    needs: [full-tests, full-e2e, full-a11y, lighthouse]
+    if: always()
+
+    steps:
+      - name: Check nightly results
+        run: |
+          echo "## Nightly Regression Results"
+          echo ""
+          echo "| Job | Status |"
+          echo "|-----|--------|"
+          echo "| Full Tests | ${{ needs.full-tests.result }} |"
+          echo "| Full E2E | ${{ needs.full-e2e.result }} |"
+          echo "| Full A11y | ${{ needs.full-a11y.result }} |"
+          echo "| Lighthouse | ${{ needs.lighthouse.result }} |"
+          echo ""
+
+          FAILED=false
+          if [[ "${{ needs.full-tests.result }}" == "failure" ]]; then
+            echo "❌ Full tests failed"
+            FAILED=true
+          fi
+          if [[ "${{ needs.full-e2e.result }}" == "failure" ]]; then
+            echo "❌ Full E2E tests failed"
+            FAILED=true
+          fi
+          if [[ "${{ needs.full-a11y.result }}" == "failure" ]]; then
+            echo "❌ Full accessibility tests failed"
+            FAILED=true
+          fi
+          if [[ "${{ needs.lighthouse.result }}" == "failure" ]]; then
+            echo "❌ Lighthouse performance tests failed"
+            FAILED=true
+          fi
+
+          if [[ "$FAILED" == "true" ]]; then
+            echo ""
+            echo "❌ Nightly regression failed - review artifacts for details"
+            exit 1
+          fi
+
+          echo "✅ All nightly regression tests passed"
+
+      - name: Create summary
+        if: always()
+        run: |
+          {
+            echo "## Nightly Regression Complete"
+            echo ""
+            echo "| Job | Status |"
+            echo "|-----|--------|"
+            echo "| Full Tests | ${{ needs.full-tests.result }} |"
+            echo "| Full E2E | ${{ needs.full-e2e.result }} |"
+            echo "| Full A11y | ${{ needs.full-a11y.result }} |"
+            echo "| Lighthouse | ${{ needs.lighthouse.result }} |"
+            echo ""
+            echo "See artifacts for detailed reports."
+          } >> "$GITHUB_STEP_SUMMARY"

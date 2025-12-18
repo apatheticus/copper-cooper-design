@@ -1,0 +1,93 @@
+# This workflow executes several linters on changed files based on languages used in your code base whenever
+# you push a code or open a pull request.
+#
+# You can adjust the behavior by modifying this file.
+# For more information, see:
+# https://github.com/github/super-linter
+---
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  # Run our own ESLint with modern flat config (Super-Linter doesn't support it well)
+  eslint:
+    name: ESLint
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Run TypeScript check
+        run: npm run typecheck
+
+  # Super-Linter for non-JS/TS linting (JSON, YAML, Markdown, CSS, etc.)
+  super-linter:
+    name: Super-Linter
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: read
+      statuses: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Super-linter
+        uses: super-linter/super-linter@v8.3.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+          # Exclude non-source directories
+          # Note: Super-Linter evaluates this regex against full file paths in the runner/container
+          # (e.g. "/tmp/lint/specs/..."), so anchor to path boundaries rather than start-of-string.
+          FILTER_REGEX_EXCLUDE: '(^|/)(\.specify|\.codex|\.playwright-mcp|\.claude|ref|specs)/|(^|/)\.github/(agents|prompts)/|(^|/)tests/reports/|\.(md|markdown)$'
+
+          # Default branch for comparison
+          DEFAULT_BRANCH: main
+          LOG_LEVEL: NOTICE
+
+          # Use configs from .github/linters/
+          LINTER_RULES_PATH: '.github/linters/'
+
+          # Only enable non-JS/TS linters (ESLint runs in separate job)
+          VALIDATE_JSON: true
+          VALIDATE_JSONC: true
+          VALIDATE_YAML: true
+          VALIDATE_CSS: true
+          VALIDATE_EDITORCONFIG: true
+          VALIDATE_GITHUB_ACTIONS: true
